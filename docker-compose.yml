@@ -1,0 +1,17 @@
+services:
+  site:
+    build: .
+    image: drbenaicha-clinic
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # The database lives in the volume below, not in the image.
+      DATABASE_PATH: /app/data/clinic.sqlite
+    volumes:
+      - clinic-data:/app/data
+
+volumes:
+  clinic-data:
